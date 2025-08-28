@@ -1,0 +1,63 @@
+#!/usr/bin/env php
+<?php
+
+/**
+ * Viser Framework CLI Tool
+ */
+
+require_once __DIR__ . '/vendor/autoload.php';
+
+use Viser\Application;
+use Viser\Console\Commands\PackageCommand;
+
+// Create application instance
+$app = new Application(__DIR__);
+
+// Parse command line arguments
+$args = array_slice($argv, 1);
+
+if (empty($args)) {
+    showHelp();
+    exit(0);
+}
+
+$command = $args[0];
+$commandArgs = array_slice($args, 1);
+
+try {
+    switch ($command) {
+        case 'package':
+            $packageCommand = new PackageCommand($app);
+            $packageCommand->handle($commandArgs);
+            break;
+        
+        case 'serve':
+            $host = $commandArgs[0] ?? 'localhost';
+            $port = $commandArgs[1] ?? '8000';
+            echo "Starting development server at http://{$host}:{$port}\n";
+            echo "Press Ctrl+C to stop the server\n";
+            passthru("php -S {$host}:{$port} -t public");
+            break;
+            
+        case 'help':
+        default:
+            showHelp();
+    }
+} catch (Exception $e) {
+    echo "Error: " . $e->getMessage() . "\n";
+    exit(1);
+}
+
+function showHelp()
+{
+    echo "Viser Framework CLI Tool\n";
+    echo "Usage: php viser <command> [options]\n\n";
+    echo "Available commands:\n";
+    echo "  package <action>     Manage packages (list, info, enable, disable, create)\n";
+    echo "  serve [host] [port]  Start development server (default: localhost:8000)\n";
+    echo "  help                 Show this help message\n\n";
+    echo "Examples:\n";
+    echo "  php viser package list\n";
+    echo "  php viser package info blog\n";
+    echo "  php viser serve localhost 8080\n";
+}

@@ -1,0 +1,124 @@
+# Dependencies
+/vendor/
+/node_modules/
+
+# Environment files
+.env
+.env.local
+.env.production
+.env.staging
+.env.testing
+
+# Logs
+*.log
+/storage/logs/
+/logs/
+
+# Cache
+/storage/cache/
+/cache/
+/bootstrap/cache/
+
+# Session files
+/storage/sessions/
+/sessions/
+
+# Compiled files
+*.compiled
+
+# IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Composer
+composer.phar
+
+# PHPUnit
+.phpunit.result.cache
+/coverage/
+
+# Temporary files
+/tmp/
+/temp/
+*.tmp
+
+# Build files
+/build/
+/dist/
+
+# Database
+*.sqlite
+*.db
+
+# Backup files
+*.bak
+*.backup
+
+# Package files
+*.tar.gz
+*.zip
+*.rar
+
+# Local configuration
+config/local.php
+
+# Storage directories (if they contain user uploads)
+/storage/uploads/
+/public/uploads/
+
+# Error logs
+error.log
+error_log
+
+# Runtime data
+pids
+*.pid
+*.seed
+*.pid.lock
+
+# Coverage directory used by tools like istanbul
+coverage/
+
+# Dependency directories
+jspm_packages/
+
+# Optional npm cache directory
+.npm
+
+# Optional REPL history
+.node_repl_history
+
+# Output of 'npm pack'
+*.tgz
+
+# Yarn Integrity file
+.yarn-integrity
+
+# dotenv environment variables file
+.env.example
+
+# Ignore test results
+/tests/results/
+
+# Ignore any local development files
+/local/
+
+# Ignore any documentation build files
+/docs/build/
+
+# Ignore any generated API documentation
+/api-docs/
+
+/dev/

@@ -1,0 +1,77 @@
+{
+    "name": "viser/framework",
+    "description": "Viser Framework - A modern PHP framework with Laravel package compatibility",
+    "type": "framework",
+    "license": "MIT",
+    "authors": [
+        {
+            "name": "Viser Framework Team",
+            "email": "team@viserframework.com"
+        }
+    ],
+    "require": {
+        "php": ">=8.1",
+        "vlucas/phpdotenv": "^5.5",
+        "illuminate/database": "^10.0",
+        "illuminate/container": "^10.0",
+        "illuminate/support": "^10.0",
+        "illuminate/validation": "^10.0",
+        "illuminate/encryption": "^10.0",
+        "illuminate/hashing": "^10.0",
+        "illuminate/session": "^10.0",
+        "illuminate/http": "^10.0",
+        "illuminate/view": "^10.0",
+        "symfony/http-foundation": "^6.0",
+        "symfony/console": "^6.0",
+        "symfony/routing": "^6.0",
+        "monolog/monolog": "^3.0"
+    },
+    "require-dev": {
+        "phpunit/phpunit": "^10.0",
+        "phpstan/phpstan": "^1.10"
+    },
+    "autoload": {
+        "psr-4": {
+            "Viser\\": "src/",
+            "App\\": "app/"
+        },
+        "files": [
+            "src/helpers.php"
+        ]
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Tests\\": "dev/tests/"
+        }
+    },
+    "scripts": {
+        "test": "phpunit",
+        "analyse": "phpstan analyse",
+        "serve": "php -S localhost:8000 -t public",
+        "package:list": "php viser package list",
+        "package:create": "php viser package create",
+        "post-autoload-dump": [
+            "@php -r \"file_exists('.env') || copy('.env.example', '.env');\""
+        ],
+        "post-install-cmd": [
+            "@post-autoload-dump"
+        ],
+        "post-update-cmd": [
+            "@post-autoload-dump"
+        ]
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "Viser\\Providers\\ViserServiceProvider"
+            ]
+        }
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true,
+    "config": {
+        "optimize-autoloader": true,
+        "preferred-install": "dist",
+        "sort-packages": true
+    }
+}
